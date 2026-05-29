@@ -1,21 +1,33 @@
-# sport-os-docs — Stack Conventions
+# CLAUDE.md — sport-os-docs
+
+## Purpose
+Docusaurus 3 documentation site for the Sport-OS platform. Covers architecture, API references, developer guides, and SFR hardware docs.
 
 ## Stack
-- Docusaurus 3.x (Node.js 20+)
-- Markdown / MDX
-- Mermaid for diagrams (built-in)
+- Docusaurus 3, MDX
+- Mermaid (diagrams-as-code)
+- Node 20, TypeScript
 
-## Code Conventions
-- All docs in docs/ directory
-- Front matter required: title, sidebar_position
-- Internal links use relative paths only
-- Code samples must match the referenced repo version
+## Key Directories
+- `docs/architecture/` — system design docs and ADRs
+- `docs/api/` — API references (prose + OpenAPI snippets)
+- `docs/guides/` — developer how-to guides
+- `docs/firmware/` — SFR device documentation
+- `src/components/` — custom MDX React components
+- `static/` — images and static assets
 
-## Testing
-- npm run build must pass with zero warnings
-- docusaurus-plugin-broken-link-checker in CI
+## Dev Commands
+```bash
+npm run start       # dev server
+npm run build       # production build
+npm run serve       # preview prod build
+```
 
-## Git
-- Conventional commits (docs: prefix)
-- PRs require one team reviewer
-- Deploy preview on every PR (Netlify or GitHub Pages)
+## Conventions
+- One file per concept; keep docs files under 300 lines
+- Use Mermaid for architecture diagrams (renders natively in Docusaurus)
+- ADRs in `docs/architecture/decisions/` with format `NNN-title.md`
+- API changes must be documented before merge
+
+## Related Repos
+- All other sport-os repos — this is the single documentation hub
